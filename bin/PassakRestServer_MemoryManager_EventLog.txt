@@ -1,0 +1,64 @@
+
+--------------------------------2026/2/16 10:44:39--------------------------------
+FastMM has detected an attempt to call a virtual method on a freed object. An access violation will now be raised in order to abort the current operation.
+
+Virtual method: Destroy
+
+The allocation number was: 896619
+
+The object was allocated by thread 0x50E4, and the stack trace (return addresses) at the time was:
+E874BA [System.pas][System][@GetMem$qqri][4966]
+E8C6CB [System.pas][System][@NewUnicodeString$qqri][26079]
+E8CB68 [System.pas][System][@UStrAsg$qqrr20System.UnicodeStringx20System.UnicodeString][27003]
+14B8FCB [ZDbcStatement.pas][ZDbcStatement][TZAbstractPreparedStatement.GetRawEncodedSQL][2522]
+14B5795 [ZDbcStatement.pas][ZDbcStatement][TZAbstractStatement.SetWSQL][556]
+14AD228 [ZDbcConnection.pas][ZDbcConnection][TZAbstractConnection.CreateStatementWithParams][1000]
+14AD24D [ZDbcConnection.pas][ZDbcConnection][TZAbstractConnection.CreateStatementWithParams][1002]
+14B94A2 [ZDbcStatement.pas][ZDbcStatement][TZAbstractPreparedStatement.SetWSQL][2591]
+14BB106 [ZDbcStatement.pas][ZDbcStatement][TZAbstractEmulatedPreparedStatement.ExecuteQuery][3834]
+151BC2A [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][TZMySQLDatabaseInfo.GetDatabaseProductVersion][353]
+151BA69 [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][GetFork][322]
+
+The object was subsequently freed by thread 0x50E4, and the stack trace (return addresses) at the time was:
+E874D6 [System.pas][System][@FreeMem$qqrpv][5014]
+E8CB9A [System.pas][System][@UStrAsg$qqrr20System.UnicodeStringx20System.UnicodeString][27033]
+14B57B5 [ZDbcStatement.pas][ZDbcStatement][TZAbstractStatement.SetWSQL][557]
+14AD228 [ZDbcConnection.pas][ZDbcConnection][TZAbstractConnection.CreateStatementWithParams][1000]
+14AD24D [ZDbcConnection.pas][ZDbcConnection][TZAbstractConnection.CreateStatementWithParams][1002]
+14B94A2 [ZDbcStatement.pas][ZDbcStatement][TZAbstractPreparedStatement.SetWSQL][2591]
+14BB106 [ZDbcStatement.pas][ZDbcStatement][TZAbstractEmulatedPreparedStatement.ExecuteQuery][3834]
+151BC2A [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][TZMySQLDatabaseInfo.GetDatabaseProductVersion][353]
+151BA69 [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][GetFork][322]
+151BB0B [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][TZMySQLDatabaseInfo.GetDatabaseProductName][334]
+1526156 [ZDbcMySqlMetadata.pas][ZDbcMySqlMetadata][TZMySQLDatabaseMetadata.detectServerType][3174]
+
+The current thread ID is 0x3C28, and the stack trace (return addresses) leading to this error is:
+10A71D1 [mormot.core.base.pas][mormot.core.base][Core.Base.RawObjectsClear$qqrpp14System.TObjecti][8464]
+1133091 [mormot.core.data.pas][mormot.core.data][Core.Data.TSynObjectList.Clear][3411]
+11330FD [mormot.core.data.pas][mormot.core.data][Core.Data.TSynObjectList.Destroy][3427]
+E8A91B [System.pas][System][TObject.Free][18429]
+11CCD51 [mormot.db.sql.pas][mormot.db.sql][Db.Sql.TSqlDBConnectionPropertiesThreadSafe.Destroy][7908]
+15E8B47 [mormot.db.sql.zeos.pas][mormot.db.sql.zeos][Db.Sql.Zeos.TSqlDBZeosConnectionProperties.Destroy][611]
+E8A91B [System.pas][System][TObject.Free][18429]
+183131C [MainServer.pas][MainServer][TMainServer.StopServer][438]
+107E1CB [Vcl.Forms.pas][Vcl.Forms][Forms.TScreen.AlignForm][11731]
+107E1EA [Vcl.Forms.pas][Vcl.Forms][Forms.TScreen.AlignForm][11734]
+1831ED2 [View.Server.pas][View.Server][Server.TfrmMain.FormDestroy][143]
+
+Current memory dump of 256 bytes starting at pointer address 7DCD6B90:
+8C 0C 89 01 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80
+80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 80 81 DB 6F 67 80 80 80 80
+80 80 80 80 80 80 80 80 00 00 00 00 10 5A CD 7D 00 00 00 00 00 00 00 00 B8 CA E9 00 00 00 00 00
+A4 54 0D 00 BA 74 E8 00 07 A8 E8 00 0A AF E8 00 67 94 5E 01 8C CC 1C 01 FC 84 5E 01 92 D0 1C 01
+3B BE 77 01 7A DC 77 01 75 D9 79 01 38 05 28 01 14 35 00 00 90 5D 00 00 D6 74 E8 00 85 C7 E8 00
+24 E6 E8 00 E9 A9 E8 00 1E A8 E8 00 55 AF E8 00 E7 D1 49 01 1B A9 E8 00 F6 C7 46 01 04 CD E9 00
+10 33 E9 00 64 00 00 00 B0 04 02 00 A9 85 C9 96 70 78 5E 01 10 DC 68 7F 00 00 00 00 00 00 00 00
+å  .  â  .  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä
+Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä
+Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  Å  €  o  g  Ä  Ä  Ä  Ä
+Ä  Ä  Ä  Ä  Ä  Ä  Ä  Ä  .  .  .  .  .  Z  Õ  }  .  .  .  .  .  .  .  .  ∏     È  .  .  .  .  .
+§  T  .  .  ∫  t  Ë  .  .  ®  Ë  .  .  Ø  Ë  .  g  î  ^  .  å  Ã  .  .  ¸  Ñ  ^  .  í  –  .  .
+;  æ  w  .  z  ‹  w  .  u  Ÿ  y  .  8  .  (  .  .  5  .  .  ê  ]  .  .  ÷  t  Ë  .  Ö  «  Ë  .
+$  Ê  Ë  .  È  ©  Ë  .  .  ®  Ë  .  U  Ø  Ë  .  Á  —  I  .  .  ©  Ë  .  ˆ  «  F  .  .  Õ  È  .
+.  3  È  .  d  .  .  .  ∞  .  .  .  ©  Ö  …  ñ  p  x  ^  .  .  ‹  h    .  .  .  .  .  .  .  .

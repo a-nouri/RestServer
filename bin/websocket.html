@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <script>
+    const wsUrl = 'ws://localhost:8383'; 
+
+    function testWebSocket() {
+      const ws = new WebSocket(wsUrl);
+
+      ws.onopen = () => {
+        console.log('WebSocket connected!');
+        
+        ws.send('Ping');
+        
+      };
+
+      ws.onmessage = (event) => {
+        console.log('Received:', event.data);
+      };
+
+      ws.onclose = (event) => {
+        console.log('WebSocket closed:', event.reason);
+      };
+
+      ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+      };
+
+      setTimeout(() => {
+        if (ws.readyState !== WebSocket.OPEN) {
+          console.error('Connection timeout');
+          ws.close();
+        }
+      }, 5000);
+    }
+
+    // Run the test
+    testWebSocket();
+  </script>
+</body>
+</html>

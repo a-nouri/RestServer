@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9618AEFD-5F29-48A1-8C63-8A1D72B1385A}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="PassakRestServer.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\TestProject\Test.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="PassakRestServer">
+        <MSBuild Projects="PassakRestServer.dproj"/>
+    </Target>
+    <Target Name="PassakRestServer:Clean">
+        <MSBuild Projects="PassakRestServer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PassakRestServer:Make">
+        <MSBuild Projects="PassakRestServer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Test">
+        <MSBuild Projects="..\TestProject\Test.dproj"/>
+    </Target>
+    <Target Name="Test:Clean">
+        <MSBuild Projects="..\TestProject\Test.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Test:Make">
+        <MSBuild Projects="..\TestProject\Test.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="PassakRestServer;Test"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="PassakRestServer:Clean;Test:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="PassakRestServer:Make;Test:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

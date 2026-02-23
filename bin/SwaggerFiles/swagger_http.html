@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SwaggerUI" />
+  <title>SwaggerUI</title>
+  <!-- <link rel="stylesheet" href="http://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css" /> -->
+  <!-- <link rel="stylesheet" href="swagger-ui.css" />-->
+  <link rel="stylesheet" href="http://192.168.1.14:8281/swagger-ui.css" /> 
+  
+  <!--
+  <script>
+    function getBaseHost(port) {
+      return window.location.protocol + '//' +
+             window.location.hostname +
+             (port ? ':' + port : '') + '/';
+    }
+
+    function loadCSS(port, file) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = getBaseHost(port) + file;
+      document.head.appendChild(link);
+    }
+
+    function loadJS(port, file) {
+      const script = document.createElement('script');
+      script.src = getBaseHost(port) + file;
+      script.crossOrigin = 'anonymous';
+      document.head.appendChild(script);
+    }
+  </script>  
+
+  <script>
+    loadCSS(8281, 'swagger-ui.css');
+    loadJS(8281, 'swagger-ui-bundle.js');
+  </script>
+  -->
+</head>
+<body>
+<div id="swagger-ui"></div>
+<!-- <script src="http://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js" crossorigin></script> -->
+<script src="http://192.168.1.14:8281/swagger-ui-bundle.js"></script>
+<!-- <script src="swagger-ui-bundle.js" crossorigin></script> -->
+<script>
+  window.onload = () => {
+    const apiUrl = window.location.origin + '/root/wrapper/swagger/mORMotClient.json'; 
+    //'../wrapper/swagger/mORMotClient.json';
+    window.ui = SwaggerUIBundle({
+      url: apiUrl,
+      //url: 'http://192.168.1.14:8282/root/wrapper/swagger/mORMotClient.json',
+      dom_id: '#swagger-ui'
+   });
+  };
+</script>
+</body>
+</html>
